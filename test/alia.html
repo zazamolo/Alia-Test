@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ALIA — Votre espace scolaire</title>
+    <link rel="icon" href="icone-alia.ico" type="image/x-icon">
+
+    <style>
+
+        /* =========================
+           1. CONFIGURATION GENERALE
+        ========================= */
+
+        :root {
+            --black: #000000;
+            --blue: #1e97ee;
+            --blue-light: #eaf3ff;
+            --background: #f7f9fc;
+            --text: #192333;
+            --muted: #788496;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* =========================
+           2. HEADER
+        ========================= */
+
+        header {
+            height: 100px;
+            padding: 0 8%;
+            background: var(--black);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: 'Syne', sans-serif;
+            background: linear-gradient(to left, #c7e8ff, #21a3fd);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 49px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .logo-image {
+            width: 120px;
+             height: 120px;
+             object-fit: contain;
+}
+
+        .logo-mark {
+            width: 35px;
+            height: 35px;
+            border-radius: 9px;
+            background: var(--blue);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #76b5ff;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #b7c0cd;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .nav-button {
+            background: var(--blue);
+            color: white;
+            padding: 11px 19px;
+            border-radius: 7px;
+        }
+
+        .nav-button:hover {
+            background: #3475bf;
+        }
+
+
+        /* =========================
+           3. SECTION PRINCIPALE
+        ========================= */
+
+        .hero {
+            padding: 100px 8% 95px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 70px;
+
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .hero-content {
+            max-width: 590px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: var(--blue-light);
+            color: #3475bf;
+
+            padding: 9px 14px;
+            border-radius: 30px;
+
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 69px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            font-size: clamp(38px, 5vw, 69px);
+            color: var(--blue);
+            font-family: serif;
+
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 510px;
+            margin-bottom: 32px;
+        }
+
+        .hero-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button {
+            background: var(--blue);
+            color: white;
+
+            padding: 15px 23px;
+            border-radius: 8px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .primary-button:hover {
+            background: #3475bf;
+            transform: translateY(-2px);
+        }
+
+        .secondary-link {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .secondary-link:hover {
+            color: var(--blue);
+        }
+
+
+        /* =========================
+           4. CARTE EDUCONNECT
+        ========================= */
+
+        .login-card {
+            background: white;
+            width: min(600px, 100%);
+            flex-shrink: 0;
+
+            padding: 50px;
+            border: 1px solid #e8edf3;
+            border-radius: 15px;
+
+            /*box-shadow: 0 15px 45px rgba(30, 55, 90, 0.07);*/
+        }
+
+        .login-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .login-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+
+            background: var(--blue-light);
+            color: var(--blue);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 21px;
+        }
+
+        .status {
+            font-size: 11px;
+            color: #788496;
+            background: #f2f4f7;
+            padding: 7px 10px;
+            border-radius: 20px;
+        }
+
+        .login-card h2 {
+            font-size: 22px;
+            margin-bottom: 11px;
+        }
+
+        .login-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .edu-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 15px;
+            background: var(--black);
+            color: white;
+
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .edu-button:hover {
+            background: #293444;
+        }
+
+        .arrow {
+            font-size: 18px;
+        }
+
+        .login-note {
+            margin-top: 17px;
+            font-size: 11px;
+            color: #929cab;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+
+        /* =========================
+           5. SEPARATION
+        ========================= */
+
+        .section-divider {
+            width: 84%;
+            max-width: 1250px;
+            height: 1px;
+            background: #e5eaf0;
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           6. PRESENTATION DES MODULES
+        ========================= */
+
+        .features {
+            padding: 85px 8% 100px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 40px;
+        }
+
+        .section-heading small {
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-top: 12px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 12px;
+
+            padding: 28px;
+            transition: 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(30, 55, 90, 0.06);
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 10px;
+
+            background: var(--blue-light);
+            color: var(--blue);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .feature-status {
+            display: inline-block;
+            margin-top: 22px;
+
+            font-size: 11px;
+            color: #000000;
+            background: #ffd89d;
+
+            padding: 7px 10px;
+            border-radius: 20px;
+        }
+
+
+        /* =========================
+           7. FOOTER
+        ========================= */
+
+        footer {
+            background: var(--black);
+            padding: 20px 8%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        footer p {
+            color: #8793a3;
+            font-size: 12px;
+        }
+
+        footer .footer-logo {
+            font-family: 'Syne', sans-serif;
+            background: linear-gradient(to left, #c7e8ff, #21a3fd);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 39px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        footer .footer-logo span {
+            color: #76b5ff;
+        }
+
+        .footer-image {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+}
+        /* =========================
+           8. RESPONSIVE MOBILE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                gap: 45px;
+                padding-top: 75px;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            header {
+                height: auto;
+                padding: 20px 6%;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            nav {
+                width: 100%;
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 65px 6%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 45px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .login-card {
+                width: 100%;
+            }
+
+            .features {
+                padding: 65px 6%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            footer {
+                padding: 25px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+    
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="#" class="logo">
+            <img Src="image/icone-alia.ico" alt="Logo ALIA" class="logo-image" width="130" />
+            ALIA
+        </a>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <a href="#connexion" class="nav-button">Mon espace</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ACCUEIL -->
+
+    <main>
+
+        <section class="hero" id="accueil">
+
+            <div class="hero-content">
+
+                
+
+                <h1>
+                    <span>Bienvenue</span> sur ALIA
+                    
+                </h1>
+
+                <p class="hero-description">
+                    ALIA simplifie votre quotidien scolaire.
+                    Retrouvez les informations importantes de votre
+                    établissement dans un espace unique, clair et accessible.
+                </p>
+
+                <div class="hero-links">
+
+                    <a href="#connexion" class="primary-button">
+                        Accéder à mon espace
+                    </a>
+
+                    <a href="#fonctionnalites" class="secondary-link">
+                        Découvrir ALIA →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONNEXION EDUCONNECT -->
+
+            <div class="login-card" id="connexion">
+
+                <div class="login-top">
+
+
+
+                    <span class="status">
+                        Accès EduConnect
+                    </span>
+
+                </div>
+
+                <h2>Bienvenue sur ALIA.</h2>
+
+                <p>
+                    Connectez-vous avec votre compte EduConnect
+                    pour accéder aux services numériques de votre établissement.
+                </p>
+
+                <a
+                    href="https://teleservices.education.gouv.fr/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="edu-button"
+                >
+                    Se connecter avec EduConnect
+                    <span class="arrow">→</span>
+                </a>
+
+                <div class="login-note">
+                    Vous serez redirigé vers le service officiel
+                    de l'Éducation nationale.
+                    ALIA ne vous demande pas votre mot de passe.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="section-divider"></div>
+
+
+        <!-- FONCTIONNALITES -->
+
+        <section class="features" id="fonctionnalites">
+
+            <div class="section-heading">
+
+                <small>UN ESPACE, PLUSIEURS SERVICES</small>
+
+                <h2>Tout ce dont vous avez besoin.</h2>
+
+                <p>
+                    Les outils essentiels pour mieux organiser
+                    votre vie au lycée.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">▦</div>
+
+                    <h3>Emploi du temps</h3>
+
+                    <p>
+                        Retrouvez vos cours, vos horaires
+                        et les informations concernant vos salles.
+                    </p>
+
+                    <span class="feature-status">
+                        En préparation
+                    </span>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">▤</div>
+
+                    <h3>Notes et résultats</h3>
+
+                    <p>
+                        Consultez vos résultats et suivez
+                        l'évolution de votre parcours scolaire.
+                    </p>
+
+                    <span class="feature-status">
+                        En préparation
+                    </span>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">✦</div>
+
+                    <h3>Assistant ALIA</h3>
+
+                    <p>
+                        Un assistant numérique pour vous aider
+                        à retrouver les informations de votre lycée.
+                    </p>
+
+                    <span class="feature-status">
+                        En préparation
+                    </span>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+<img 
+src="image/icone-alia.ico" alt="Logo ALIA" class="footer-image" width="70" />
+        <div class="footer-logo">
+            ALIA
+        </div>
+
+        <p>
+            Un espace numérique pensé pour simplifier la vie scolaire.
+        </p>
+
+        <p>
+            © 2026 ALIA — Projet étudiant
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
